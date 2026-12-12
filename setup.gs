@@ -1,4 +1,4 @@
-// SI-WASDA PRO - setup.gs (Safe Migrate, non-destruktif)
+// SIM-WASDA PRO - setup.gs (Safe Migrate, non-destruktif)
 var TZ = 'Asia/Jakarta';
 var SCHEMA = {
   Users: 'ID_User,Username,Password_Hash,Nama_Lengkap,Role,Ref_ID,Jenjang_Akses,Status_Aktif,Created_At',
