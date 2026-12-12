@@ -31,7 +31,7 @@ canvas.pad{width:100%;height:120px;background:#fff;border-radius:10px;touch-acti
 @media print{body{background:#fff;color:#000}#login,#app,#modal,#toast{display:none!important}#pa{display:block!important;color:#000;font:12pt Georgia,serif}#pa table{border:1px solid #000}#pa .badge{color:#000!important;border:0}#pa th,#pa td{border:1px solid #000;color:#000}.kop{text-align:center;border-bottom:3px double #000;margin-bottom:12px}.ttd{display:flex;justify-content:space-between;margin-top:30px;text-align:center}.ttd img{height:60px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script></head><body>
-<div id="login"><div class="glass"><h1>SI-WASDA PRO</h1><div class="mu">Pengawasan Sekolah SD &amp; SMP</div>
+<div id="login"><div class="glass"><h1>SIM-WASDA PRO</h1><div class="mu">Pengawasan Sekolah SD &amp; SMP</div>
 <form onsubmit="event.preventDefault();doLogin()"><label>Peran</label><select id="lrole" onchange="lph()"><option>Admin</option><option>Pengawas</option><option value="Sekolah">Sekolah Binaan</option></select>
 <label id="llab">Username</label><input id="luser" autocomplete="username"><label>Password / PIN</label>
 <div class="row"><input id="lpass" type="password" autocomplete="current-password"><button type="button" id="eye">Lihat</button></div>
@@ -92,7 +92,7 @@ function doLogin(){var b=$('lbtn');busy(b,1,'Masuk...');
   callBackend('login',{role:$('lrole').value,username:$('luser').value,password:$('lpass').value},function(r){busy(b,0);S=r.user;localStorage.setItem('swp_s',JSON.stringify(S));boot();},function(m){busy(b,0);toast(m,1);});}
 function logout(){localStorage.removeItem('swp_s');S=null;location.reload();}
 function boot(){$('login').classList.add('hide');$('app').classList.remove('hide');
-  var n='<div class="lg"><b>SI-WASDA PRO</b><div class="mu" style="margin:6px 0">'+esc(S.name)+'</div>'+bdg('b',S.role)+'</div><hr style="border-color:var(--ln)">';
+  var n='<div class="lg"><b>SIM-WASDA PRO</b><div class="mu" style="margin:6px 0">'+esc(S.name)+'</div>'+bdg('b',S.role)+'</div><hr style="border-color:var(--ln)">';
   NAV[S.role].forEach(function(x){n+='<a data-a="nav" data-v="'+x[0]+'">'+x[1]+'</a>';});
   n+='<a data-a="pw">Ganti Password</a><a data-a="logout">Keluar</a>';$('side').innerHTML=n;
   callBackend('config',{},function(r){CFG=r.row||{};},function(){});
